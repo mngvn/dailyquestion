@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Departures — facts about planes, trains and the odd car</title>
+  <meta name="description" content="A departures board with five facts on it every day, all of them about vehicles: two by air, two by rail, and one by sea or road." />
+  <meta name="theme-color" content="#03051a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#243267" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="departures.css" />
+</head>
+<body class="depart">
+  <!-- a viaduct along the bottom of the page, and now and then a train on it -->
+  <div class="viaduct" id="viaduct" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="back" href="index.html" aria-label="Back to the city">← The city</a>
+    <div class="title">
+      <h1>Departures</h1>
+      <p class="when" id="when"></p>
+    </div>
+    <p class="clock" id="clock" aria-hidden="true">--:--</p>
+  </header>
+
+  <main class="hall">
+    <div class="tabs" role="tablist" aria-label="Which board">
+      <button class="tab" id="tabOut" type="button" role="tab" aria-selected="true" aria-controls="board">Departures</button>
+      <button class="tab" id="tabIn" type="button" role="tab" aria-selected="false" aria-controls="board">Arrivals</button>
+    </div>
+
+    <!-- The board: one row a fact. A row opens into a ticket with the fact on. -->
+    <section class="board" id="board" role="tabpanel" aria-labelledby="tabOut">
+      <div class="board-head" id="boardHead">
+        <p class="board-say" id="boardSay"></p>
+        <div class="board-days" id="boardDays" hidden>
+          <button class="step" id="dayBack" type="button" aria-label="The day before">‹</button>
+          <span id="dayName"></span>
+          <button class="step" id="dayOn" type="button" aria-label="The day after">›</button>
+        </div>
+      </div>
+      <div class="cols" aria-hidden="true">
+        <span>Time</span><span>Destination</span><span class="col-mode">By</span><span class="col-gate">Gate</span><span>Status</span>
+      </div>
+      <ol class="rows" id="rows"></ol>
+    </section>
+
+    <p class="foot" id="foot">Five departures a day — two by air, two by rail, and one by sea or road. A new board goes up at midnight.</p>
+  </main>
+
+  <p class="sr-only" id="say" aria-live="polite"></p>
+
+  <noscript><p class="no-script">The board needs JavaScript to put its departures up.</p></noscript>
+
+  <script src="theme.js"></script>
+  <script src="deck.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="departures.js"></script>
+</body>
+</html>

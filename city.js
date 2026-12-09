@@ -12,6 +12,8 @@
 //                         games are, Adrift among them (boat.js), which is
 //                         laid over this page
 //   a dark window         click it and somebody puts the light on for a moment
+//   the departures        under the date: today's departures (vehicles.js),
+//                         one at a time, to departures.html
 //
 // Each lit window has a real button over it, so all of it can be reached from
 // the keyboard too.
@@ -255,6 +257,42 @@ function closeFact(quiet) {
 $("factClose").addEventListener("click", () => closeFact());
 $("factCopy").addEventListener("click", (e) => { if (open) daily.copyText(open.note.text, e.currentTarget); });
 
+// ----- The departures, under the date -----
+// Today's board from departures.html, one row at a time: those not yet
+// boarded there, turning over every few seconds.
+const depart = $("depart"), departRow = $("departRow");
+const TRANSIT_KEY = "daily.transit.read";
+let departTimer = 0;
+function departLine() {
+  if (!window.Transit) return;
+  const board = window.Transit.board(daily.dayNumber);
+  let read = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(TRANSIT_KEY) || "null");
+    if (saved && saved.day === daily.dayKey && Array.isArray(saved.read)) read = saved.read;
+  } catch (e) { /* ignore */ }
+  const left = board.filter((r) => !read.includes(r.id));
+  depart.hidden = false;
+  depart.dataset.done = String(!left.length);
+  clearInterval(departTimer);
+  if (!left.length) {
+    departRow.textContent = "All five boarded today";
+    depart.setAttribute("aria-label", "Departures: all of today's five boarded. Open the board.");
+    return;
+  }
+  depart.setAttribute("aria-label", `Departures: ${left.length} of today's facts about vehicles still to board. Open the board.`);
+  let k = 0;
+  const show = () => {
+    const r = left[k++ % left.length];
+    const b = document.createElement("b");
+    b.textContent = r.time;
+    departRow.replaceChildren(b, ` ${r.title}`);
+    if (!still) { departRow.classList.remove("flip"); void departRow.offsetWidth; departRow.classList.add("flip"); }
+  };
+  show();
+  if (!still && left.length > 1) departTimer = setInterval(show, 4800);
+}
+
 // ----- The arcade -----
 function openArcade() {
   closeFact(true);
@@ -356,6 +394,7 @@ function go() {
 build();
 drawTally();
 crossLine();
+departLine();
 city.dataset.up = "true";
 go();
 setTimeout(() => { if (!open && arcade.hidden) hint.dataset.show = "true"; }, 2600);
@@ -379,7 +418,8 @@ document.addEventListener("visibilitychange", () => {
   else go();
 });
 // coming back from the crossword by the back button: the streak may have moved on
-window.addEventListener("pageshow", crossLine);
+// (and the departures may have been boarded)
+window.addEventListener("pageshow", () => { crossLine(); departLine(); });
 
 // for looking at it from outside: tests, and the curious
 window.City = { sky, get lit() { return lit; }, get queue() { return queue; } };

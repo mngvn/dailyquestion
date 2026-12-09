@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- the lettering holds nothing up: the city is built without it -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="home.css" />
   <link rel="modulepreload" href="city.js" />
   <link rel="modulepreload" href="skyline.js" />
@@ -35,6 +35,11 @@
     <header class="masthead" id="masthead">
       <h1 class="date" id="date">Today</h1>
       <p class="tally" id="tally" aria-live="polite"></p>
+      <!-- today's departures: facts about planes, trains and the odd car -->
+      <a class="depart" id="depart" href="departures.html" hidden>
+        <span class="depart-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="15" rx="3" /><path d="M5 11h14M9 21.5l1.6-3.6M15 21.5l-1.6-3.6" /></svg><span class="depart-label">Departures</span></span>
+        <span class="depart-row" id="departRow"></span>
+      </a>
     </header>
     <p class="hint" id="hint">A lit window has a fact in it — <b>click one</b> before it goes dark. The <b>signs</b> keep the crossword and the games.</p>
 
@@ -113,6 +118,7 @@
   <script src="deck.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="vehicles.js"></script>
   <script type="module" src="city.js"></script>
 </body>
 </html>
