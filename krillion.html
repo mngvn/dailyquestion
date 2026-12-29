@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Krillion — the dive next door, and your score</title>
+  <meta name="description" content="Play today's Krillion, then come back and put your score in. The page keeps your week and your deepest dive." />
+  <meta name="theme-color" content="#03051a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#243267" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="krillion.css" />
+</head>
+<body class="krill">
+  <header class="top">
+    <a class="back" href="index.html" aria-label="Back to Daily">← Back</a>
+    <div class="title">
+      <h1>Krillion</h1>
+      <p class="when" id="when"></p>
+    </div>
+    <span></span>
+  </header>
+
+  <main class="krill-main">
+    <!-- the game itself lives on its own site: this is the door to it -->
+    <section class="panel play">
+      <p class="kicker">Next door</p>
+      <h2 class="panel-title">Seven prompts. Find the rarest answer.</h2>
+      <p class="panel-line">The common answers keep you in the shallows. The rare ones take you down.</p>
+      <a class="go" href="https://krillion.io/" target="_blank" rel="noopener">Play today's Krillion <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- the score: put in by hand, kept on this device -->
+    <section class="panel score" aria-labelledby="scoreTitle">
+      <p class="kicker">Your score</p>
+      <h2 class="panel-title" id="scoreTitle">How deep did you get today?</h2>
+      <form class="score-form" id="scoreForm" autocomplete="off" novalidate>
+        <label class="sr-only" for="scoreInput">Today's Krillion score, from 0 to 700</label>
+        <input class="score-input" id="scoreInput" type="text" inputmode="numeric" maxlength="4"
+          placeholder="0–700" aria-describedby="scoreNote" />
+        <button class="score-save" id="scoreSave" type="submit">Save</button>
+      </form>
+      <p class="score-note" id="scoreNote" aria-live="polite">Points out of 700. Every point is ten metres down.</p>
+      <p class="today" id="today" hidden></p>
+
+      <dl class="record" id="record">
+        <div><dt>Deepest</dt><dd id="best">—</dd></div>
+        <div><dt>Days logged</dt><dd id="days">0</dd></div>
+        <div><dt>Average</dt><dd id="avg">—</dd></div>
+      </dl>
+
+      <ol class="week" id="week" aria-label="The last seven days"></ol>
+      <button class="clear" id="clearToday" type="button" hidden>Clear today's score</button>
+    </section>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="krillion.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+/* krillion.css — the Krillion page (krillion.js): the door to the game on
+   its own site, and a card to put the day's score on. The same night as the
+   rest of Daily, with the water's own blue-green for a neon. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.krill {
+  --text: #e9eefc;
+  --muted: rgba(200, 215, 245, 0.66);
+  --sky: linear-gradient(180deg, #03051a 0%, #071a36 40%, #08304a 72%, #0b4656 100%);
+  --glass: rgba(9, 14, 32, 0.78);
+  --glass-edge: rgba(170, 200, 255, 0.26);
+  --lift: rgba(160, 195, 255, 0.12);
+  --shadow: rgba(0, 2, 10, 0.7);
+  --sea: 70, 230, 210;
+  --pink: 255, 122, 150;
+  min-height: 100svh;
+  font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-optical-sizing: auto;
+  color: var(--text);
+  background: #03051a;
+  background-image: var(--sky);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+body.krill.light {
+  --muted: rgba(255, 240, 226, 0.82);
+  --sky: linear-gradient(180deg, #243267 0%, #3a5a8e 40%, #3f7d92 72%, #4f9a98 100%);
+  --glass: rgba(24, 30, 62, 0.82);
+  --glass-edge: rgba(255, 220, 200, 0.36);
+  --lift: rgba(255, 220, 200, 0.14);
+  --shadow: rgba(20, 12, 40, 0.6);
+  background-color: #243267;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The top of the page ---------- */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(10px, 2.2vh, 22px) clamp(12px, 3vw, 32px) 0;
+}
+.back {
+  justify-self: start;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.back:hover, .back:focus-visible { color: var(--text); background: var(--lift); outline: none; }
+.title { text-align: center; }
+.title h1 {
+  font-family: "Tilt Neon", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 3.6vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #effffc;
+  text-shadow: 0 0 4px #fff, 0 0 12px rgb(var(--sea)), 0 0 30px rgb(var(--sea)), 0 0 54px rgba(var(--sea), 0.7);
+}
+.when {
+  margin-top: 6px;
+  font-size: clamp(0.68rem, 1.1vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- The two cards ---------- */
+.krill-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  width: min(960px, 100%);
+  margin: clamp(24px, 6vh, 56px) auto 40px;
+  padding: 0 clamp(14px, 3vw, 28px);
+}
+.panel {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(var(--sea), 0.34);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(var(--sea), 0.12), transparent 55%),
+    var(--glass);
+  box-shadow: 0 22px 36px -22px var(--shadow), inset 0 0 22px rgba(var(--sea), 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.score { animation-delay: 0.08s; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(12px); } }
+
+.kicker {
+  font-family: "Tilt Neon", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #d5fffa;
+  text-shadow: 0 0 10px rgba(var(--sea), 0.9), 0 0 24px rgba(var(--sea), 0.5);
+}
+.panel-title {
+  margin-top: 8px;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-weight: 300;
+  font-style: italic;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.panel-line {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* the door out to the game */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 12px 20px;
+  font-family: "Tilt Neon", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #03141a;
+  text-decoration: none;
+  border-radius: 999px;
+  background: rgb(var(--sea));
+  box-shadow: 0 0 24px -4px rgba(var(--sea), 0.8);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.go:hover, .go:focus-visible { transform: translateY(-2px); box-shadow: 0 0 34px -2px rgba(var(--sea), 0.95); outline: none; }
+
+/* the score */
+.score-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.score-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.score-input::placeholder { color: var(--muted); }
+.score-input:focus { border-color: rgba(var(--sea), 0.8); box-shadow: 0 0 0 3px rgba(var(--sea), 0.2); }
+.score-save, .clear {
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+  background: var(--lift);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.score-save:hover, .score-save:focus-visible { background: rgba(var(--sea), 0.22); border-color: rgba(var(--sea), 0.7); outline: none; }
+.score-note {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--muted);
+}
+.score-note.is-wrong { color: rgb(var(--pink)); font-style: normal; }
+.today {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: #d5fffa;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-edge);
+}
+.record dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.record dd { margin-top: 4px; font-size: 1.15rem; }
+
+/* the week: one bar a day, filled as deep as that day's dive went */
+.week {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 18px;
+}
+.day {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.day-bar {
+  position: relative;
+  width: 100%;
+  max-width: 34px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--glass-edge);
+  background: rgba(0, 0, 0, 0.22);
+}
+.day-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--fill, 0) * 100%);
+  background: linear-gradient(180deg, rgba(var(--sea), 0.35), rgb(var(--sea)));
+}
+.day.has { color: var(--text); }
+.day.is-today .day-name { color: #d5fffa; font-weight: 500; }
+.day.is-today .day-bar { border-color: rgba(var(--sea), 0.8); }
+
+.clear {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--muted);
+}
+.clear[hidden] { display: none; }
+.clear:hover, .clear:focus-visible { color: var(--text); background: var(--lift); outline: none; }
+
+@media (max-width: 720px) {
+  .krill-main { grid-template-columns: 1fr; max-width: 480px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .go, .score-input, .score-save, .clear, .back { transition: none; }
+}

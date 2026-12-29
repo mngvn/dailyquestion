@@ -477,6 +477,9 @@ body.light .arcade-veil { background: radial-gradient(ellipse at 50% 40%, rgba(3
 .arcade-list li:nth-child(4) { animation-delay: 0.23s; }
 .arcade-list li:nth-child(5) { animation-delay: 0.28s; }
 .arcade-list li:nth-child(6) { animation-delay: 0.33s; }
+.arcade-list li:nth-child(7) { animation-delay: 0.38s; }
+/* Krillion is next door, on its own site: it takes the whole row under the rest */
+.arcade-wide { grid-column: 1 / -1; }
 /* each a shop front, with its light on */
 .cab {
   --neon: 80, 220, 255;
@@ -507,6 +510,7 @@ body.light .arcade-veil { background: radial-gradient(ellipse at 50% 40%, rgba(3
 }
 /* the crossword is today's, and is lit to say so */
 .cab-first { --neon: 255, 122, 150; border-color: rgba(var(--neon), 0.7); box-shadow: 0 22px 36px -22px var(--shadow), inset 0 0 26px rgba(var(--neon), 0.12), 0 0 30px -8px rgba(var(--neon), 0.7); }
+.cab-krill { --neon: 70, 230, 210; min-height: 84px; }
 .cab:hover,
 .cab:focus-visible {
   transform: translateY(-3px);
