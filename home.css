@@ -101,8 +101,73 @@ body.home.light {
 }
 .sign[hidden] { display: none; }
 .city[data-up="true"] .sign { opacity: 1; }
-.sign:hover, .sign:focus-visible { filter: brightness(1.2) saturate(1.15); outline: none; }
-.sign:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 30px rgba(var(--neon), 0.7); }
+.sign:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+
+/* Both signs are buttons, and they should look it: a halo that breathes,
+   a lift under the pointer, a press when clicked, and a tag that says so. */
+.city[data-up="true"] .sign { animation: sign-glow 2.8s ease-in-out 1.8s infinite; }
+.sign { transition: opacity 1.2s ease 0.6s, filter 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.city[data-up="true"] .sign:hover, .city[data-up="true"] .sign:focus-visible {
+  filter: brightness(1.25) saturate(1.2);
+  transform: translateY(-3px) scale(1.04);
+  animation-duration: 1.1s;
+}
+.city[data-up="true"] .sign:active { transform: translateY(0) scale(0.97); filter: brightness(1.4); transition-duration: 0.08s; }
+.sign:focus-visible .cta { outline: 2px solid #fff; outline-offset: 2px; }
+@keyframes sign-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(8, 8, 24, 0.9), 0 0 26px 2px rgba(var(--neon), 0.55), 0 0 70px 10px rgba(var(--neon), 0.2), inset 0 0 22px rgba(var(--neon), 0.25);
+    border-color: rgba(var(--neon), 0.85);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(8, 8, 24, 0.9), 0 0 42px 6px rgba(var(--neon), 0.9), 0 0 120px 26px rgba(var(--neon), 0.38), inset 0 0 32px rgba(var(--neon), 0.42);
+    border-color: rgba(var(--neon), 1);
+  }
+}
+
+/* the tag on each sign: "Click to play", "Tap" on a touch screen */
+.cta {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.42em 0.9em 0.38em 0.75em;
+  white-space: nowrap;
+  font-family: "Tilt Neon", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(8, 8, 24, 0.92);
+  border: 1.5px solid rgb(var(--neon));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(var(--neon), 0.75), inset 0 0 8px rgba(var(--neon), 0.3);
+  text-shadow: 0 0 6px rgb(var(--neon));
+  pointer-events: none;
+  animation: cta-bob 2.8s ease-in-out 1.8s infinite;
+}
+.cta-arrow { font-size: 0.85em; color: rgb(var(--neon)); animation: cta-nudge 1.4s ease-in-out infinite; }
+.cta-tap { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .cta-click { display: none; }
+  .cta-tap { display: inline; }
+}
+.board .cta { top: 0; transform: translate(-50%, -62%); }
+.blade .cta { top: calc(100% + 10px); transform: translateX(-50%); }
+.sign:hover .cta, .sign:focus-visible .cta { background: rgba(var(--neon), 0.28); box-shadow: 0 0 18px rgba(var(--neon), 1), inset 0 0 10px rgba(var(--neon), 0.5); }
+@media (max-width: 520px) {
+  .cta { font-size: 11px; letter-spacing: 0.08em; }
+}
+@keyframes cta-bob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -3px; }
+}
+@keyframes cta-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
 
 /* the hoarding on the roof: today's crossword */
 .board {
@@ -113,7 +178,7 @@ body.home.light {
   color: #fff;
   text-align: center;
   background: linear-gradient(180deg, rgba(14, 10, 30, 0.94), rgba(30, 14, 40, 0.94));
-  border: 2px solid rgba(var(--neon), 0.85);
+  border: 2.5px solid rgba(var(--neon), 0.85);
   border-radius: 6px;
   box-shadow: 0 0 0 4px rgba(10, 8, 24, 0.9), 0 0 26px rgba(var(--neon), 0.5), inset 0 0 22px rgba(var(--neon), 0.22);
 }
@@ -167,11 +232,11 @@ body.home.light {
   padding: 0;
   color: #eafcff;
   background: linear-gradient(90deg, rgba(8, 12, 30, 0.96), rgba(12, 22, 44, 0.96));
-  border: 2px solid rgba(var(--neon), 0.85);
+  border: 2.5px solid rgba(var(--neon), 0.85);
   border-radius: 8px;
   box-shadow: 0 0 0 3px rgba(8, 10, 24, 0.9), 0 0 24px rgba(var(--neon), 0.5), inset 0 0 16px rgba(var(--neon), 0.25), 10px 14px 24px rgba(0, 0, 10, 0.5);
 }
-.blade span {
+.blade .blade-word {
   writing-mode: vertical-rl;
   text-orientation: upright;
   font-size: var(--fs, 26px);
@@ -555,6 +620,6 @@ body.light .arcade-veil { background: radial-gradient(ellipse at 50% 40%, rgba(3
 .no-script a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fact, .arcade-veil, .arcade-kicker, .arcade-title, .arcade-list li, .board-name, .blade span, .depart-row.flip { animation: none; }
+  .fact, .arcade-veil, .arcade-kicker, .arcade-title, .arcade-list li, .board-name, .blade .blade-word, .depart-row.flip, .sign, .cta, .cta-arrow { animation: none; }
   .sky, .sign, .masthead, .hint, .cab { transition: none; }
 }

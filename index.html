@@ -28,8 +28,9 @@
         <span class="board-top">The Daily Mini</span>
         <span class="board-name">Crossword</span>
         <span class="board-line" id="boardLine">Today's puzzle is up</span>
+        <span class="cta" aria-hidden="true"><span class="cta-arrow">▶</span> <span class="cta-click">Click</span><span class="cta-tap">Tap</span> to play</span>
       </a>
-      <button class="sign blade" id="blade" type="button" aria-haspopup="dialog" aria-label="The arcade: open the list of games." hidden><span aria-hidden="true">ARCADE</span></button>
+      <button class="sign blade" id="blade" type="button" aria-haspopup="dialog" aria-label="The arcade: open the list of games." hidden><span class="blade-word" aria-hidden="true">ARCADE</span><span class="cta" aria-hidden="true"><span class="cta-arrow">▶</span> <span class="cta-click">Click</span><span class="cta-tap">Tap</span> for games</span></button>
     </div>
 
     <header class="masthead" id="masthead">
@@ -41,7 +42,7 @@
         <span class="depart-row" id="departRow"></span>
       </a>
     </header>
-    <p class="hint" id="hint">A lit window has a fact in it — <b>click one</b> before it goes dark. The <b>signs</b> keep the crossword and the games.</p>
+    <p class="hint" id="hint">A lit window has a fact in it — <b>click one</b> before it goes dark. The glowing <b>signs</b> are buttons too: one opens the crossword, the other the arcade.</p>
 
     <!-- What was in a window. -->
     <article class="fact" id="fact" role="dialog" aria-labelledby="factKicker" aria-describedby="factText" hidden>
