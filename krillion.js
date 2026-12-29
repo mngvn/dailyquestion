@@ -19,8 +19,10 @@
   const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const metres = (pts) => `${(pts * 10).toLocaleString()} m`;
 
-  const now = new Date();
-  const todayKey = keyOf(now);
+  // Today is worked out each time it is needed, not once at load, so a page
+  // left open past midnight moves on to the new day.
+  const today = () => { const now = new Date(); return { now, key: keyOf(now) }; };
+  let shownKey = null;
 
   function load() {
     try {
@@ -36,9 +38,8 @@
   let rec = load();
 
   const form = $("scoreForm"), input = $("scoreInput"), note = $("scoreNote");
-  const today = $("today"), clear = $("clearToday"), week = $("week");
+  const todayLine = $("today"), clear = $("clearToday"), week = $("week");
 
-  $("when").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   // A plain number, or the score in whatever was pasted: the number before
   // "pts" or "points" if there is one, else the first number that isn't the
@@ -52,17 +53,29 @@
   }
 
   function render() {
+    const { now, key } = today();
     const scores = rec.scores;
-    const mine = scores[todayKey];
+    const mine = scores[key];
+
+    if (key !== shownKey) {
+      // a new day (or the first render): the date, and an empty box
+      if (shownKey !== null) {
+        if (document.activeElement !== input) input.value = "";
+        note.classList.remove("is-wrong");
+        note.textContent = "A new day. Points out of 700, every point ten metres down.";
+      }
+      shownKey = key;
+      $("when").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    }
 
     if (mine != null) {
-      today.hidden = false;
-      today.textContent = `Today: ${mine} points, ${metres(mine)} down.`;
+      todayLine.hidden = false;
+      todayLine.textContent = `Today: ${mine} points, ${metres(mine)} down.`;
       clear.hidden = false;
       $("scoreSave").textContent = "Update";
       if (document.activeElement !== input) input.value = String(mine);
     } else {
-      today.hidden = true;
+      todayLine.hidden = true;
       clear.hidden = true;
       $("scoreSave").textContent = "Save";
     }
@@ -106,7 +119,7 @@
       return;
     }
     note.classList.remove("is-wrong");
-    rec.scores[todayKey] = n;
+    rec.scores[today().key] = n;
     store(rec);
     note.textContent = n === MAX ? "A perfect dive. That's the trench." : "Saved on this device.";
     input.blur();
@@ -114,7 +127,7 @@
   });
 
   clear.addEventListener("click", () => {
-    delete rec.scores[todayKey];
+    delete rec.scores[today().key];
     store(rec);
     input.value = "";
     note.classList.remove("is-wrong");
@@ -127,6 +140,10 @@
   window.addEventListener("storage", (e) => {
     if (e.key === KEY) { rec = load(); render(); }
   });
+
+  // catch the turn of the day on a page left open
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+  setInterval(() => { if (today().key !== shownKey) render(); }, 60 * 1000);
 
   render();
 })();
